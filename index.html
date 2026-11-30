@@ -82,7 +82,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:va
 .mpanel a.btn{display:flex;margin:16px 0;border:0}
 
 /* hero */
-.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:var(--hero-ink);padding-block:44px 56px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(700px 320px at 85% 0%,rgba(108,194,74,.30),transparent 60%),radial-gradient(600px 300px at 8% 100%,rgba(80,160,255,.26),transparent 60%),linear-gradient(160deg,color-mix(in srgb,var(--navy) 82%,transparent),color-mix(in srgb,var(--navy2) 88%,transparent));color:var(--hero-ink);padding-block:44px 56px}
 /* hero scene: a clean sweep wipes across the skyline, bubbles rise, sparkles pop */
 .scene{--wx:1;--co:1;--wo:0;position:relative;order:2;height:240px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:radial-gradient(120% 90% at 70% 0%,rgba(76,140,230,.38),transparent 60%),rgba(255,255,255,.03)}
 .sk{position:absolute;inset:0}
@@ -295,13 +295,13 @@ details p{color:var(--mu);padding-bottom:18px}
 /* contact */
 .cg{display:grid;gap:26px}
 .cc{display:grid;gap:12px;align-content:start}
-.cl{display:flex;gap:14px;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;min-width:0}
+.cl{display:flex;gap:14px;align-items:center;background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid var(--gb);border-radius:22px 28px 22px 28px / 26px 22px 28px 22px;padding:16px 18px;text-decoration:none;min-width:0;box-shadow:var(--gsh)}
 .cl:hover{border-color:var(--gt)}
 .cl small{display:block;color:var(--mu);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .cl b{display:block;font-size:1.08rem;overflow-wrap:anywhere}
 .cl b.em{font-size:clamp(.82rem,3.7vw,1.05rem)}
 
-footer{background:var(--navy2);color:var(--hero-mu);padding-block:44px 40px}
+footer{background:color-mix(in srgb,var(--navy2) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:var(--hero-mu);padding-block:44px 40px}
 footer .w{display:grid;gap:24px}
 footer .lg{width:150px;height:110px;background-color:#fff;border-radius:14px}
 footer a{text-decoration:none}footer a:hover{color:#fff}
@@ -309,7 +309,7 @@ footer b{color:#fff;font-family:var(--f-d)}
 .fl2{display:flex;gap:18px;flex-wrap:wrap}
 
 /* phone bar */
-.mbar{position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--hdr);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--hdr);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));margin:0 12px 12px!important;border:1px solid var(--gb)!important;border-radius:999px!important;box-shadow:0 16px 40px rgba(2,12,32,.45),0 1px 0 rgba(255,255,255,.25) inset!important;animation:pill-wobble 11s ease-in-out infinite alternate}
 .mbar a{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;font-weight:700;font-size:.92rem;text-decoration:none;border:1px solid var(--line);background:var(--surf);color:var(--ink)}
 .mbar a.p{background:var(--cta);color:var(--cta-ink);border-color:transparent}
 .mbar svg{width:18px;height:18px}
@@ -369,8 +369,8 @@ footer b{color:#fff;font-family:var(--f-d)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important;animation:none!important}}
 /* ===== v2 (nov/2026): liquid glass, logo 2x, welcome flags, pages, courses, admin, PWA ===== */
-:root{--glass:rgba(255,255,255,.58);--glass2:rgba(255,255,255,.42);--gb:rgba(255,255,255,.75);--gsh:0 1px 0 rgba(255,255,255,.9) inset,0 -1px 0 rgba(18,48,92,.05) inset,0 14px 40px rgba(18,48,92,.13);--r:22px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:rgba(20,40,76,.55);--glass2:rgba(20,40,76,.38);--gb:rgba(255,255,255,.12);--gsh:0 1px 0 rgba(255,255,255,.12) inset,0 16px 40px rgba(0,0,0,.45)}}
+:root{--glass:rgba(255,255,255,.72);--glass2:rgba(255,255,255,.58);--gb:rgba(255,255,255,.75);--gsh:0 1px 0 rgba(255,255,255,.9) inset,0 -1px 0 rgba(18,48,92,.05) inset,0 14px 40px rgba(18,48,92,.13);--r:22px;--wave1:#8EC5FF;--wave2:#7FE3C0;--wave3:#5B8CFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:rgba(34,64,110,.72);--glass2:rgba(34,64,110,.55);--gb:rgba(255,255,255,.32);--gsh:0 1px 0 rgba(255,255,255,.28) inset,0 20px 48px rgba(2,12,32,.55);--wave1:#2C7BE5;--wave2:#1FA97A;--wave3:#1E5AA8}}
 body{background:var(--bg)}
 body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;background:
  radial-gradient(38vmax 38vmax at 12% 18%,rgba(120,180,255,.35),transparent 60%),
@@ -379,7 +379,7 @@ body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:n
 @keyframes blob{to{transform:translate3d(3vmax,-2vmax,0) rotate(8deg)}}
 @media (prefers-reduced-motion:reduce){body::before{animation:none}}
 /* glass surfaces */
-header{background:var(--glass)!important;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border-bottom:1px solid var(--gb)!important;box-shadow:0 6px 24px rgba(18,48,92,.08)}
+header{left:12px!important;right:12px!important;top:calc(env(safe-area-inset-top,0px) + 10px)!important;background:var(--glass)!important;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid var(--gb)!important;border-radius:999px!important;box-shadow:0 14px 34px rgba(2,12,32,.35),0 1px 0 rgba(255,255,255,.25) inset!important;animation:pill-wobble 9s ease-in-out infinite alternate}
 .mpanel{background:transparent!important}
 .band{background:var(--glass2)!important;border-color:var(--gb)!important}
 .card,.sv,.step,.tip,.post,.cl,.faq details,.panel,.trust li,.crs,.tabs button,.chip,.mbar,.sheet,.ash,.wel button,.rvc,.rve,.rvch a{
@@ -398,6 +398,26 @@ header{background:var(--glass)!important;-webkit-backdrop-filter:blur(18px) satu
    solid @supports fallback, and the surfaces v2 left solid. Inputs stay
    solid on purpose (legibility); footer + selected tab stay solid navy. ===== */
 .glass{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid var(--gb);border-radius:var(--r);box-shadow:var(--gsh)}
+/* Liquid Glass v2 (ref: @code.xr "Glassy Liquid Footer"): camada fixa de ondas
+   azuis fluindo atrás de tudo — é ela que o vidro refrata. Cores por tema. */
+body::after{content:"";position:fixed;inset:-22%;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(38% 30% at 22% 28%,color-mix(in srgb,var(--wave1) 55%,transparent),transparent 70%),
+  radial-gradient(34% 28% at 78% 20%,color-mix(in srgb,var(--wave3) 55%,transparent),transparent 70%),
+  radial-gradient(40% 32% at 68% 62%,color-mix(in srgb,var(--wave2) 50%,transparent),transparent 70%),
+  radial-gradient(36% 30% at 28% 78%,color-mix(in srgb,var(--wave3) 50%,transparent),transparent 70%),
+  radial-gradient(30% 24% at 50% 48%,color-mix(in srgb,var(--wave1) 34%,transparent),transparent 70%);
+ filter:blur(52px) saturate(1.3);
+ animation:wave-drift 28s ease-in-out infinite alternate}
+@keyframes wave-drift{
+ 0%{transform:translate3d(-4%,-3%,0) scale(1) rotate(0deg)}
+ 50%{transform:translate3d(4%,3%,0) scale(1.08) rotate(2deg)}
+ 100%{transform:translate3d(-2%,4%,0) scale(1.04) rotate(-2deg)}}
+@keyframes pill-wobble{
+ 0%{border-radius:999px}
+ 50%{border-radius:46px 54px 48px 52px / 54px 46px 52px 48px}
+ 100%{border-radius:999px}}
+@media (prefers-reduced-motion: reduce){body::after{animation:none}header,.mbar{animation:none!important}}
 .top{background:rgba(10,33,69,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.12)}
 .trust{background:var(--glass2);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--gb)}
 .mn{background:var(--glass2);border-color:var(--gb)}
