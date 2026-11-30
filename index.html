@@ -379,20 +379,38 @@ body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:n
 @keyframes blob{to{transform:translate3d(3vmax,-2vmax,0) rotate(8deg)}}
 @media (prefers-reduced-motion:reduce){body::before{animation:none}}
 /* glass surfaces */
-header{background:var(--glass)!important;-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border-bottom:1px solid var(--gb)!important;box-shadow:0 6px 24px rgba(18,48,92,.08)}
+header{background:var(--glass)!important;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border-bottom:1px solid var(--gb)!important;box-shadow:0 6px 24px rgba(18,48,92,.08)}
 .mpanel{background:transparent!important}
 .band{background:var(--glass2)!important;border-color:var(--gb)!important}
-.card,.sv,.step,.tip,.post,.cl,.faq details,.panel,.trust li,.crs,.tabs button,.chip,.mbar,.sheet,.ash,.wel button{
+.card,.sv,.step,.tip,.post,.cl,.faq details,.panel,.trust li,.crs,.tabs button,.chip,.mbar,.sheet,.ash,.wel button,.rvc,.rve,.rvch a{
  background:var(--glass)!important;border:1px solid var(--gb)!important;box-shadow:var(--gsh)!important;
- -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%)}
+ -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%)}
 .card,.sv,.step,.tip,.post,.panel,.faq details,.crs,.sheet,.ash{border-radius:var(--r)!important}
-.hero .card{background:rgba(255,255,255,.82)!important}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero .card{background:rgba(15,33,66,.8)!important}}
+.hero .card{background:rgba(255,255,255,.68)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero .card{background:rgba(15,33,66,.62)!important}}
 .btn{border-radius:999px;box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 8px 22px rgba(108,194,74,.35)}
 .btn.ghost{background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(255,255,255,.3) inset}
 .sv{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
 .sv:hover{transform:translateY(-4px) scale(1.01)}
 .mbar{border-radius:22px;margin:0 10px 10px;left:0;right:0}
+/* ===== glassmorphism (CSSPlayground guide, 30/nov/2026): reusable .glass token
+   (4 pillars: 16px blur + translucent tint + 1px edge + layered shadow),
+   solid @supports fallback, and the surfaces v2 left solid. Inputs stay
+   solid on purpose (legibility); footer + selected tab stay solid navy. ===== */
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid var(--gb);border-radius:var(--r);box-shadow:var(--gsh)}
+.top{background:rgba(10,33,69,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.12)}
+.trust{background:var(--glass2);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--gb)}
+.mn{background:var(--glass2);border-color:var(--gb)}
+.burger{background:var(--glass2);border-color:var(--gb)}
+.mf{background:var(--glass2);border-top:1px solid var(--gb)}
+@supports not ((backdrop-filter:blur(16px)) or (-webkit-backdrop-filter:blur(16px))){
+ header{background:var(--hdr)!important}
+ .card,.sv,.step,.tip,.post,.cl,.faq details,.panel,.trust li,.crs,.tabs button,.chip,.mbar,.sheet,.ash,.wel button,.rvc,.rve,.rvch a{background:var(--surf)!important}
+ .band,.trust{background:var(--surf)!important}
+ .hero .card{background:var(--surf)!important}
+ .top{background:var(--navy2)!important}
+ .glass{background:var(--surf)}
+}
 /* logo 2x */
 .brand .lg{width:128px;height:92px;border-radius:20px;box-shadow:var(--gsh)}
 .nav{min-height:108px}
@@ -462,7 +480,7 @@ body.hasreal .post:not(.real),body.hasreal .rlt:not(.real),body.hasreal .stb:not
 .ftx button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:inherit;border-radius:999px;padding:9px 14px;font:600 .88rem var(--f-b);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 .ftx button svg{width:16px;height:16px}
 .ftx .adl{opacity:.55;font-size:.8rem;padding:6px 10px}
-.ins-hint{position:fixed;left:12px;right:12px;bottom:90px;z-index:220;padding:16px 18px;border-radius:20px;background:var(--glass);border:1px solid var(--gb);box-shadow:var(--gsh);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);color:var(--ink);font-size:.95rem}
+.ins-hint{position:fixed;left:12px;right:12px;bottom:90px;z-index:220;padding:16px 18px;border-radius:20px;background:var(--glass);border:1px solid var(--gb);box-shadow:var(--gsh);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:var(--ink);font-size:.95rem}
 .ins-hint b{display:block;margin-bottom:4px}
 .ins-hint button{position:absolute;top:8px;right:10px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--ink)}
 
