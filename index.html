@@ -1,18 +1,18 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <style>
-/* Motion layer v3.1 — bolhas + interacao (o VIDRO nao e mexido aqui).
+/* Motion layer v3.2 — bolhas MAIORES (18-70px) + interacao (o VIDRO nao e mexido aqui).
    .fxl e fixo, pointer-events:none, z-index:1 (acima das ondas, abaixo do
    header/.mbar): bolhas de vidro sobem sozinhas; o brilho segue o cursor/dedo
    com atraso liquido; parallax suave; toque/clique solta pulso + bolhas.
-   Leve: 10 bolhas, so transform/opacity animados. Desligado com
+   Leve: 10 bolhas de 18-70px, so transform/opacity animados. Desligado com
    prefers-reduced-motion (CSS e JS). */
 .fxl{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .fxl-glow{position:absolute;left:50%;top:38%;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(120,170,255,.34),rgba(90,140,255,.18) 45%,transparent 70%);translate:-280px -280px;transition:translate 1s cubic-bezier(.2,.7,.2,1);animation:glow-breathe 6s ease-in-out infinite alternate}
 @keyframes glow-breathe{from{transform:scale(1)}to{transform:scale(1.18)}}
 .fxl-bubbles{position:absolute;inset:0;transition:translate 1.1s cubic-bezier(.2,.7,.2,1)}
 .fxl-bubbles .b{position:absolute;bottom:-9vh;left:var(--x);animation:rise var(--d) linear infinite;animation-delay:var(--dl);will-change:transform;transition:translate .8s ease}
-.fxl-bubbles .b b{position:relative;display:block;width:var(--s);height:var(--s);border-radius:50%;border:1px solid rgba(120,165,255,.60);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(255,255,255,.30) 42%,rgba(120,190,255,.16) 62%,rgba(255,255,255,.08) 80%);box-shadow:inset 0 0 14px rgba(255,255,255,.35),0 0 20px rgba(80,140,255,.30);animation:sway var(--sw) ease-in-out infinite alternate}
-.fxl-bubbles .b b::after{content:"";position:absolute;left:24%;top:18%;width:22%;height:14%;border-radius:50%;background:rgba(255,255,255,.95);filter:blur(1px);transform:rotate(-24deg)}
+.fxl-bubbles .b b{position:relative;display:block;width:var(--s);height:var(--s);border-radius:50%;border:1px solid rgba(120,165,255,.50);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(255,255,255,.20) 42%,rgba(120,190,255,.12) 62%,rgba(255,255,255,.06) 80%);box-shadow:inset 0 0 18px rgba(255,255,255,.28),0 0 26px rgba(80,140,255,.22);animation:sway var(--sw) ease-in-out infinite alternate}
+.fxl-bubbles .b b::after{content:"";position:absolute;left:24%;top:18%;width:22%;height:14%;border-radius:50%;background:rgba(255,255,255,.88);filter:blur(1px);transform:rotate(-24deg)}
 @keyframes rise{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-125vh,0)}}
 @keyframes sway{from{transform:translateX(calc(var(--swx) * -1))}to{transform:translateX(var(--swx))}}
 .fxl-burst{position:absolute;width:14px;height:14px;border-radius:50%;border:1px solid rgba(140,180,255,.85);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(140,200,255,.30) 60%,transparent);animation:burst .9s ease-out forwards}
@@ -1504,11 +1504,11 @@ startReveal();
  for(var i=0;i<N;i++){
    var b=document.createElement('i'); b.className='b';
    b.style.setProperty('--x', rnd(2,96).toFixed(1)+'%');
-   b.style.setProperty('--s', Math.round(rnd(9,44))+'px');
+   b.style.setProperty('--s', Math.round(rnd(18,70))+'px');
    b.style.setProperty('--d', rnd(16,32).toFixed(1)+'s');
    b.style.setProperty('--dl', (-rnd(0,30)).toFixed(1)+'s');
    b.style.setProperty('--sw', rnd(2.6,5).toFixed(1)+'s');
-   b.style.setProperty('--swx', Math.round(rnd(8,26))+'px');
+   b.style.setProperty('--swx', Math.round(rnd(10,32))+'px');
    b.appendChild(document.createElement('b'));
    bubblesEl.appendChild(b); bubbles.push(b);
  }
