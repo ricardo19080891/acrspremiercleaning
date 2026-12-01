@@ -1222,13 +1222,13 @@ var STORY=[
 function renderWork(){
  var t=T[L],i;
  $("stories").innerHTML=["airbnb","deep","move","ba","tips"].map(function(k,i){
-  return '<button class="stb real" type="button" data-story="'+i+'"><span class="ring"><span class="in"><img src="'+STORY[i].c+'" alt="" loading="lazy"></span></span><small>'+t.wkst2[i]+'</small></button>'}).join("");
+  return '<button class="stb" type="button" data-story="'+i+'"><span class="ring"><span class="in"><img src="'+STORY[i].c+'" alt="" loading="lazy"></span></span><small>'+t.wkst2[i]+'</small></button>'}).join("");
  var VIDS=["videos/sterling-house-27-nov-2026-v2.mp4","videos/greer-camp-road-01-dec-2026-reel.mp4","videos/greer-camp-road-hot-tub-01-dec-2026.mp4"];
  $("reels").innerHTML=t.wkrl.map(function(n,i){
   return '<div class="rlt" data-rv="'+VIDS[i]+'" role="button" tabindex="0"><div class="rlv"><video muted loop playsinline preload="metadata" src="'+VIDS[i]+'#t=0.1"></video><span class="pl">'+wi("play")+'</span></div><b>'+esc(n)+'</b></div>'}).join("");
  $("feed").innerHTML=WK.map(function(p,i){
   var c=t.wkba[i],lk=wkLikes[i]?1:0,cm=wkCom[i]||[];
-  return '<article class="post real" data-i="'+i+'"><header><span class="av"></span><div><b>ACRS Premier Cleaning</b><small>'+esc(c[1])+'</small></div></header>'+
+  return '<article class="post" data-i="'+i+'"><header><span class="av"></span><div><b>ACRS Premier Cleaning</b><small>'+esc(c[1])+'</small></div></header>'+
   '<div class="ba" style="--p:50%"><div class="bf"><img loading="lazy" alt="'+esc(t.wkb)+'" src="'+BA[i].b+'"></div><div class="af"><img loading="lazy" alt="'+esc(t.wka)+'" src="'+BA[i].a+'"></div><span class="lb l1">'+t.wkb+'</span><span class="lb l2">'+t.wka+'</span><span class="hd" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="'+t.wkb+' / '+t.wka+'"></div>'+
   '<div class="act"><button type="button" class="lk'+(lk?' on':'')+'" data-like="'+i+'" aria-pressed="'+(lk?'true':'false')+'" aria-label="'+t.wkl+'">'+wi("heart",lk)+'</button><button type="button" data-cm="'+i+'" aria-label="'+t.wkc+'">'+wi("chat")+'</button><a href="https://wa.me/'+PHONE+'?text='+encodeURIComponent(c[0]+" — ACRS Premier Cleaning")+'" target="_blank" rel="noopener" aria-label="'+t.wksh+'">'+wi("send")+'</a><button type="button" class="rq" data-req="'+p.svc+'">'+t.wkreq+'</button></div>'+
   '<div class="cap">'+(lk?'<div class="lc"><b>'+lk+' '+t.wk1+'</b></div>':'')+'<p><b>ACRS</b> '+esc(c[0])+'</p>'+
