@@ -273,6 +273,12 @@ details p{color:var(--mu);padding-bottom:18px}
 .rlt b{font-size:.85rem;line-height:1.25}
 .wkh{font:700 1.15rem var(--f-d);margin:22px 0 10px}
 .feed{display:grid;gap:22px}
+/* ads gallery: real before/after photos */
+.ads{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:6px}
+.ad{background:var(--surf);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--sh)}
+.ad img{display:block;width:100%;height:auto}
+.ad figcaption{padding:12px 16px 14px;font:700 1.02rem var(--f-d);color:var(--navy)}
+.adss{color:var(--mu);margin:-4px 0 16px;font-size:1.02rem}
 .post{background:var(--surf);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .post header{display:flex;align-items:center;gap:10px;padding:12px 14px}
 .post header div{display:grid;min-width:0;flex:1}
@@ -615,6 +621,17 @@ body.hasreal .post:not(.real),body.hasreal .rlt:not(.real),body.hasreal .stb:not
   <h3 class="wkh" data-i="wkr"></h3>
   <div class="reels" id="reels"></div>
   <div class="feed" id="feed"></div>
+  <h3 class="wkh" data-i="adst"></h3>
+  <p class="adss" data-i="adss"></p>
+  <div class="ads">
+    <figure class="ad"><img src="images/ads/ad2-living-room.jpg" alt="Living room after a deep clean" loading="lazy"><figcaption>Is your home due for a deep clean?</figcaption></figure>
+    <figure class="ad"><img src="images/ads/ad1-sofa-before-after.jpg" alt="Sofa before and after a deep clean" loading="lazy"><figcaption>From pet hair to spotless.</figcaption></figure>
+    <figure class="ad"><img src="images/ads/ad4-hottub-before-after-v2.jpg" alt="Hot tub before and after, drained, scrubbed and sanitized" loading="lazy"><figcaption>No job too dirty.</figcaption></figure>
+    <figure class="ad"><img src="images/ads/ad6-tub-before-after.jpg" alt="Bathtub before and after a deep clean" loading="lazy"><figcaption>Every detail matters.</figcaption></figure>
+    <figure class="ad"><img src="images/ads/ad7-sink-before-after.jpg" alt="Bathroom sink and drain before and after" loading="lazy"><figcaption>Detail in every corner.</figcaption></figure>
+    <figure class="ad"><img src="images/ads/ad3-deep-clean-tools.jpg" alt="Professional deep-clean equipment" loading="lazy"><figcaption>Deep clean? We have the tools.</figcaption></figure>
+    <figure class="ad"><img src="images/ads/ad5-airbnb-greer.jpg" alt="Airbnb fire pit area, guest-ready" loading="lazy"><figcaption>Your Airbnb, guest-ready.</figcaption></figure>
+  </div>
 </div></section>
 
 <section id="tips"><div class="w">
@@ -1109,13 +1126,13 @@ if(REVIEWS_API){fetch(REVIEWS_API).then(function(r){return r.json()}).then(funct
 
 /* ---------- OUR WORK: stories, reels, feed (demo data) ---------- */
 var WK=[{k:"kitchen",svc:"deep"},{k:"bath",svc:"airbnb"},{k:"bed",svc:"airbnb"},{k:"floor",svc:"move"}];
-var WKS={en:{wkt:"Our work",wks:"Real jobs, before and after. Slide each photo to see the difference.",wkdemo:"DEMO: these are illustrated sample images. Your real photos will replace them.",wkr:"Reels and videos",wkst:"Stories",wkb:"Before",wka:"After",wkl:"Like",wkc:"Comment",wksh:"Share",wkadd:"Add a comment",wkpost:"Post",wkcn:"Comments are reviewed before they appear.",wkc0:"Thank you for visiting! Ask us for a free estimate.",wkyou:"You",wkclose:"Close",wkplay:"Watch",wklk:"likes",wk1:"like",wkreq:"Request this service",
+var WKS={en:{wkt:"Our work",wks:"Real jobs, before and after. Slide each photo to see the difference.",wkdemo:"DEMO: these are illustrated sample images. Your real photos will replace them.",wkr:"Reels and videos",adst:"See the difference",adss:"Real photos from our jobs, before and after.",wkst:"Stories",wkb:"Before",wka:"After",wkl:"Like",wkc:"Comment",wksh:"Share",wkadd:"Add a comment",wkpost:"Post",wkcn:"Comments are reviewed before they appear.",wkc0:"Thank you for visiting! Ask us for a free estimate.",wkyou:"You",wkclose:"Close",wkplay:"Watch",wklk:"likes",wk1:"like",wkreq:"Request this service",
  wkp:[["Deep clean finished: kitchen counters, cabinets and sink back to spotless.","Spartanburg, SC"],["Airbnb turnover: bathroom reset and ready for the next guest.","Airbnb turnover"],["Fresh linens and a photo-ready bedroom between check-out and check-in.","Airbnb turnover"],["Move-out clean: floors, windows and every corner ready for the keys.","Move-in / move-out"]],
  wkst2:["Airbnb","Deep clean","Move-out","Before & after","Tips"],wkrl:["Airbnb turnover in 2 hours","Kitchen deep clean","Move-out walkthrough"]},
-pt:{wkt:"Nossos trabalhos",wks:"Serviços reais, antes e depois. Deslize cada foto para ver a diferença.",wkdemo:"DEMO: estas são imagens ilustradas de exemplo. Suas fotos reais vão substituí-las.",wkr:"Reels e vídeos",wkst:"Stories",wkb:"Antes",wka:"Depois",wkl:"Curtir",wkc:"Comentar",wksh:"Compartilhar",wkadd:"Adicione um comentário",wkpost:"Publicar",wkcn:"Os comentários são revisados antes de aparecer.",wkc0:"Obrigado pela visita! Peça seu orçamento grátis.",wkyou:"Você",wkclose:"Fechar",wkplay:"Assistir",wklk:"curtidas",wk1:"curtida",wkreq:"Pedir este serviço",
+pt:{wkt:"Nossos trabalhos",wks:"Serviços reais, antes e depois. Deslize cada foto para ver a diferença.",wkdemo:"DEMO: estas são imagens ilustradas de exemplo. Suas fotos reais vão substituí-las.",wkr:"Reels e vídeos",adst:"Veja a diferença",adss:"Fotos reais dos nossos trabalhos, antes e depois.",wkst:"Stories",wkb:"Antes",wka:"Depois",wkl:"Curtir",wkc:"Comentar",wksh:"Compartilhar",wkadd:"Adicione um comentário",wkpost:"Publicar",wkcn:"Os comentários são revisados antes de aparecer.",wkc0:"Obrigado pela visita! Peça seu orçamento grátis.",wkyou:"Você",wkclose:"Fechar",wkplay:"Assistir",wklk:"curtidas",wk1:"curtida",wkreq:"Pedir este serviço",
  wkp:[["Limpeza profunda concluída: bancadas, armários e pia da cozinha como novos.","Spartanburg, SC"],["Virada de Airbnb: banheiro renovado e pronto para o próximo hóspede.","Virada de Airbnb"],["Roupa de cama nova e quarto pronto para foto entre o check-out e o check-in.","Virada de Airbnb"],["Limpeza de mudança: pisos, janelas e cada canto prontos para a entrega das chaves.","Entrada / saída de imóvel"]],
  wkst2:["Airbnb","Profunda","Mudança","Antes e depois","Dicas"],wkrl:["Virada de Airbnb em 2 horas","Limpeza profunda da cozinha","Vistoria de mudança"]},
-es:{wkt:"Nuestros trabajos",wks:"Trabajos reales, antes y después. Desliza cada foto para ver la diferencia.",wkdemo:"DEMO: son imágenes ilustradas de ejemplo. Tus fotos reales las reemplazarán.",wkr:"Reels y videos",wkst:"Historias",wkb:"Antes",wka:"Después",wkl:"Me gusta",wkc:"Comentar",wksh:"Compartir",wkadd:"Añade un comentario",wkpost:"Publicar",wkcn:"Los comentarios se revisan antes de aparecer.",wkc0:"¡Gracias por visitarnos! Pide tu presupuesto gratis.",wkyou:"Tú",wkclose:"Cerrar",wkplay:"Ver",wklk:"me gusta",wk1:"me gusta",wkreq:"Pedir este servicio",
+es:{wkt:"Nuestros trabajos",wks:"Trabajos reales, antes y después. Desliza cada foto para ver la diferencia.",wkdemo:"DEMO: son imágenes ilustradas de ejemplo. Tus fotos reales las reemplazarán.",wkr:"Reels y videos",adst:"Mira la diferencia",adss:"Fotos reales de nuestros trabajos, antes y después.",wkst:"Historias",wkb:"Antes",wka:"Después",wkl:"Me gusta",wkc:"Comentar",wksh:"Compartir",wkadd:"Añade un comentario",wkpost:"Publicar",wkcn:"Los comentarios se revisan antes de aparecer.",wkc0:"¡Gracias por visitarnos! Pide tu presupuesto gratis.",wkyou:"Tú",wkclose:"Cerrar",wkplay:"Ver",wklk:"me gusta",wk1:"me gusta",wkreq:"Pedir este servicio",
  wkp:[["Limpieza profunda terminada: encimeras, gabinetes y fregadero de la cocina como nuevos.","Spartanburg, SC"],["Rotación de Airbnb: baño renovado y listo para el próximo huésped.","Rotación de Airbnb"],["Ropa de cama nueva y cuarto listo para fotos entre el check-out y el check-in.","Rotación de Airbnb"],["Limpieza de mudanza: pisos, ventanas y cada rincón listos para entregar las llaves.","Entrada / salida"]],
  wkst2:["Airbnb","Profunda","Mudanza","Antes y después","Consejos"],wkrl:["Rotación de Airbnb en 2 horas","Limpieza profunda de cocina","Revisión de mudanza"]}};
 Object.keys(WKS).forEach(function(l){for(var k in WKS[l])T[l][k]=WKS[l][k]});
