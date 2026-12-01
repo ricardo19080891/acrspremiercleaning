@@ -508,6 +508,13 @@ body[data-pg] main section{padding-top:28px}
 .vov iframe,.vov img{width:100%;aspect-ratio:16/9;border:0;border-radius:18px;background:#000;display:block}
 .vov img{aspect-ratio:auto;max-height:86vh;object-fit:contain}
 .vov .vx{position:absolute;top:-48px;right:0;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
+/* lightbox: click-to-zoom photos with prev/next + swipe */
+.vov.lb .vb{width:min(1100px,100%)}
+.vov .lbi{width:100%;max-height:82vh;object-fit:contain;background:#000;border-radius:18px;display:block}
+.vov .lbp{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.5);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.vov .lbprev{left:10px}.vov .lbnext{right:10px}
+.vov .lbc{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);color:#fff;font:700 .9rem var(--f-b);background:rgba(0,0,0,.55);padding:5px 14px;border-radius:999px;pointer-events:none}
+.mtc-photos img,.ads img{cursor:zoom-in}
 .adm{position:fixed;inset:0;z-index:210;background:rgba(5,14,30,.6);display:grid;place-items:center;padding:16px;overflow:auto}
 .adm .ash{position:relative;width:min(620px,100%);max-height:92vh;overflow:auto;padding:24px;color:var(--ink)}
 .adm h2{margin:0 0 6px;font:800 1.4rem var(--f-d)}
@@ -632,7 +639,7 @@ body.hasreal .post:not(.real),body.hasreal .rlt:not(.real),body.hasreal .stb:not
   <div class="feed" id="feed"></div>
   <h3 class="wkh" data-i="adst"></h3>
   <p class="adss" data-i="adss"></p>
-  <div class="ads">
+  <div class="ads" data-lb="ads">
     <figure class="ad"><img src="images/ads/ad2-living-room.jpg" alt="Living room after a deep clean" loading="lazy"><figcaption>Is your home due for a deep clean?</figcaption></figure>
     <figure class="ad"><img src="images/ads/ad1-sofa-before-after.jpg" alt="Sofa before and after a deep clean" loading="lazy"><figcaption>From pet hair to spotless.</figcaption></figure>
     <figure class="ad"><img src="images/ads/ad4-hottub-before-after-v2.jpg" alt="Hot tub before and after, drained, scrubbed and sanitized" loading="lazy"><figcaption>No job too dirty.</figcaption></figure>
@@ -645,7 +652,7 @@ body.hasreal .post:not(.real),body.hasreal .rlt:not(.real),body.hasreal .stb:not
 
 <section id="more"><div class="w">
   <div class="head"><h2 data-i="mtc"></h2><p data-i="mts"></p></div>
-  <div class="mtc-photos">
+  <div class="mtc-photos" data-lb="mtc">
     <figure><img src="images/differentials/table-setting-1.jpg" alt="Dining table set for guests at Camp Road, Greer" loading="lazy"></figure>
     <figure><img src="images/differentials/table-setting-2.jpg" alt="Table setting detail at Camp Road, Greer" loading="lazy"></figure>
     <figure><img src="images/differentials/table-setting-3.jpg" alt="Dining room ready for guests at Camp Road, Greer" loading="lazy"></figure>
@@ -1347,6 +1354,26 @@ function playVideo(u){
  else if(safeUrl(u))window.open(u,"_blank","noopener");
 }
 
+/* ---- lightbox: click-to-zoom photos (More than cleaning + ads gallery) ---- */
+var LB=null;
+function lbShow(list,i){
+ lbClose();
+ var o=document.createElement("div");o.className="vov lb";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
+ o.innerHTML='<div class="vb"><button class="vx" type="button" aria-label="'+esc(T[L].wkclose||"Close")+'">×</button><img class="lbi" alt=""><button class="lbp lbprev" type="button" aria-label="'+esc(T[L].mprev||"Previous")+'">‹</button><button class="lbp lbnext" type="button" aria-label="'+esc(T[L].mnext||"Next")+'">›</button><div class="lbc"></div></div>';
+ var img=o.querySelector(".lbi"),cnt=o.querySelector(".lbc");
+ function show(){img.src=list[i].src;img.alt=list[i].alt||"";cnt.textContent=(i+1)+" / "+list.length}
+ function go(d){i=(i+d+list.length)%list.length;show()}
+ function close(){o.remove();LB=null;document.documentElement.style.overflow="";document.removeEventListener("keydown",k)}
+ function k(e){if(e.key==="Escape")close();else if(e.key==="ArrowLeft")go(-1);else if(e.key==="ArrowRight")go(1)}
+ o.addEventListener("click",function(e){if(e.target===o||e.target.closest(".vx"))close();else if(e.target.closest(".lbprev"))go(-1);else if(e.target.closest(".lbnext"))go(1)});
+ var tx=null;
+ o.addEventListener("touchstart",function(e){tx=e.touches[0].clientX},{passive:true});
+ o.addEventListener("touchend",function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>40)go(dx<0?1:-1)},{passive:true});
+ document.addEventListener("keydown",k);document.body.appendChild(o);document.documentElement.style.overflow="hidden";o.querySelector(".vx").focus();
+ LB={close:close};show();
+}
+function lbClose(){if(LB)LB.close()}
+
 /* ---- static markup added to the page ---- */
 (function(){
  var flags={};all(".fl button").forEach(function(b){flags[b.dataset.l]=b.innerHTML});
@@ -1438,6 +1465,19 @@ document.addEventListener("click",function(e){
  var r=e.target.closest("[data-rv]");if(r){playVideo(r.dataset.rv);return}
  var s=e.target.closest("[data-rst]");if(s){viewer('<img alt="" src="'+esc(s.dataset.rst)+'">');return}
 });
+/* lightbox: click (or Enter/Space) on a photo in a [data-lb] group opens it zoomed */
+document.addEventListener("click",function(e){
+ var li=e.target.closest("[data-lb] img");if(!li)return;
+ var g=li.closest("[data-lb]"),imgs=g.querySelectorAll("img"),list=[],ix=0;
+ for(var k=0;k<imgs.length;k++){list.push({src:imgs[k].getAttribute("src"),alt:imgs[k].getAttribute("alt")||""});if(imgs[k]===li)ix=k}
+ lbShow(list,ix);
+});
+document.addEventListener("keydown",function(e){
+ if(e.key!=="Enter"&&e.key!==" ")return;
+ var li=e.target.closest&&e.target.closest("[data-lb] img");if(!li)return;
+ e.preventDefault();li.click();
+});
+all("[data-lb] img").forEach(function(im){im.setAttribute("tabindex","0");im.setAttribute("role","button")});
 document.addEventListener("keydown",function(e){if(e.key==="Enter"){var r=e.target.closest&&e.target.closest("[data-rv]");if(r)playVideo(r.dataset.rv)}});
 document.addEventListener("submit",function(e){
  var f=e.target.closest("[data-rcf]");if(!f)return;e.preventDefault();
