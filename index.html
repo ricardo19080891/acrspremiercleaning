@@ -1606,7 +1606,7 @@ setTimeout(route,0);
 
 var h=(location.hash||"").slice(1),s=null,n=(navigator.language||"en").slice(0,2);
 try{s=localStorage.getItem("lang")}catch(e){}
-setLang(T[h]?h:T[s]?s:T[n]?n:"en");
+setLang(T[h]?h:T[s]?s:"en");
 startReveal();
 })();
 </script>
