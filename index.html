@@ -231,6 +231,13 @@ details p{color:var(--mu);padding-bottom:18px}
 .tip li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--cta);color:var(--cta-ink);font:700 .85rem/26px var(--f-d);text-align:center;margin-top:1px}
 .tip p.pro{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--cta);background:var(--surf2);border-radius:0 12px 12px 0;color:var(--mu);font-size:.95rem}
 .tip p.pro b{color:var(--ink)}
+.prodh{font:700 1.35rem var(--f-d);margin:36px 0 4px}
+.prodg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:14px}
+.prodc{background:var(--surf);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.prodc img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.prodc div{padding:14px 16px 16px}
+.prodc b{font:700 1rem var(--f-d);display:block;margin-bottom:4px}
+.prodc p{margin:0;color:var(--mu);font-size:.94rem}
 .rvg{display:grid;gap:22px}
 .rvl{display:grid;gap:14px;align-content:start}
 .rvc{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:20px}
@@ -681,6 +688,8 @@ body.hasreal .post:not(.real),body.hasreal .rlt:not(.real),body.hasreal .stb:not
 <section id="tips"><div class="w">
   <div class="head"><h2 data-i="tpt"></h2><p data-i="tps"></p></div>
   <div class="tipg" id="tipg"></div>
+  <h3 class="prodh" data-i="tpph"></h3>
+  <div class="prodg" id="prodg"></div>
 </div></section>
 
 <section class="band" id="reviews"><div class="w">
@@ -1079,7 +1088,7 @@ var GOOGLE_URL="",FB_URL="",IG_URL="";   /* paste your real review/profile links
 var REVIEWS=[];                           /* approved real reviews: {n:"Name",s:5,x:"Text"} */
 var TI=["key","sparkle","house","box","check","building"];
 var D2={
-en:{n6:"Tips",n7:"Reviews",tpt:"Cleaning tips from the pros",tps:"Simple tricks we use on every job. Tap a tip to open it.",tprot:"Pro tip",
+en:{n6:"Tips",n7:"Reviews",tpt:"Cleaning tips from the pros",tps:"Simple tricks we use on every job. Tap a tip to open it.",tprot:"Pro tip",tpph:"Products Adriana trusts",prods:[["scrubbing-bubbles.jpg","Scrubbing Bubbles Bathroom Grime Fighter","My go-to for bathrooms: light, efficient and gentle on surfaces."],["lysol-spray.jpg","Lysol Disinfectant Spray","Deodorizes, perfumes the room and disinfects at the same time."],["shout.jpg","Shout Triple Acting","A lifesaver for tough stains on bed linens."],["pink-stuff.jpg","The Pink Stuff","Wonderful for glass-ceramic stovetops and ingrained dirt."],["espatula.jpg","Razor scraper","An excellent helper for scraping baked-on crusts."],["lysol-gel.jpg","Lysol Power Clinging Gel","Powerful for toilet bowls, but it is an acid: be careful. Never mix with bleach, the fumes are toxic."],["pledge.jpg","Pledge Multisurface","Wonderful for furniture and countertops."],["sprayway.jpg","Sprayway Glass Cleaner","Ammonia-free, gentle on your health, with an impeccable, streak-free result."]],
  tips:[
  ["Airbnb turnover in 90 to 120 minutes","Reset a rental between guests, depending on its size",["Strip the beds first and start the laundry, so linens are ready when you finish.","Clean top to bottom: surfaces and dust first, then bathrooms, kitchen, and floors last.","Do a guest's-eye walk-through: look at every room from the doorway and check for stray items."],"Take photos of each room when it is ready. They help if a guest reports a problem."],
  ["Shine a bathroom fast","Less scrubbing, better results",["Spray the shower, tub and toilet with cleaner and let it sit 5 to 10 minutes.","Meanwhile wipe the mirror and sink, then scrub the soaked surfaces.","Rinse well and squeegee glass so water spots do not return."],"Never mix bleach with ammonia or other cleaners. It creates toxic fumes."],
@@ -1094,7 +1103,7 @@ en:{n6:"Tips",n7:"Reviews",tpt:"Cleaning tips from the pros",tps:"Simple tricks 
  rvnote:"Reviews appear on this page after we approve them.",
  rvok:"Thank you! WhatsApp should open with your review ready to send. Tap Send to finish.",rvok2:"Thank you! Your review was received. It will appear on this page after we approve it.",rverr:"Sorry, we could not send it. Please try again or message us on WhatsApp.",rvbad:"Please choose your stars and write a few words.",
  rvg:"Review us on Google",rvf:"Facebook",rvi:"Instagram",rvw:"Send on WhatsApp",rvmsg:"New review for ACRS Premier Cleaning",rvstar:"stars"},
-pt:{n6:"Dicas",n7:"Avaliações",tpt:"Dicas de limpeza de quem faz todo dia",tps:"Truques simples que usamos em todo serviço. Toque em uma dica para abrir.",tprot:"Dica de profissional",
+pt:{n6:"Dicas",n7:"Avaliações",tpt:"Dicas de limpeza de quem faz todo dia",tps:"Truques simples que usamos em todo serviço. Toque em uma dica para abrir.",tprot:"Dica de profissional",tpph:"Produtos que a Adriana usa e confia",prods:[["scrubbing-bubbles.jpg","Scrubbing Bubbles (banheiro)","Meu queridinho para banheiros: leve, eficiente e não agride as superfícies."],["lysol-spray.jpg","Lysol spray desinfetante","Desodoriza, perfuma o ambiente e desinfeta ao mesmo tempo."],["shout.jpg","Shout tira-manchas","Salva nas manchas difíceis das roupas de cama."],["pink-stuff.jpg","The Pink Stuff","Maravilhosa para fogão elétrico e sujeira impregnada."],["espatula.jpg","Espátula raspadora","Excelente auxiliar para raspar crostas."],["lysol-gel.jpg","Lysol gel para vaso sanitário","Poderoso, mas é um ácido: tome cuidado. Nunca misture com água sanitária, o vapor intoxica."],["pledge.jpg","Pledge multissuperfícies","Maravilhoso para móveis e bancadas."],["sprayway.jpg","Sprayway limpa-vidros","Sem amônia, não agride a saúde e o resultado é impecável, sem marcas."]],
  tips:[
  ["Virada de Airbnb em 90 a 120 minutos","Prepare o imóvel entre hóspedes, conforme o tamanho",["Tire as roupas de cama primeiro e já ligue a máquina, assim o enxoval fica pronto quando você terminar.","Limpe de cima para baixo: superfícies e pó primeiro, depois banheiros, cozinha e o chão por último.","Faça a vistoria com olhos de hóspede: olhe cada cômodo da porta e procure objetos esquecidos."],"Tire fotos de cada cômodo pronto. Elas ajudam se um hóspede reclamar de algo."],
  ["Banheiro brilhando rápido","Menos esforço, melhor resultado",["Borrife box, banheira e vaso com o produto e deixe agir de 5 a 10 minutos.","Enquanto isso, limpe espelho e pia e depois esfregue o que ficou de molho.","Enxágue bem e passe o rodo no vidro para as manchas de água não voltarem."],"Nunca misture água sanitária com amônia ou outros produtos. Isso gera gases tóxicos."],
@@ -1109,7 +1118,7 @@ pt:{n6:"Dicas",n7:"Avaliações",tpt:"Dicas de limpeza de quem faz todo dia",tps
  rvnote:"As avaliações aparecem nesta página depois que as aprovamos.",
  rvok:"Obrigado! O WhatsApp deve abrir com a sua avaliação pronta. Toque em Enviar para concluir.",rvok2:"Obrigado! Recebemos sua avaliação. Ela aparecerá nesta página depois que aprovarmos.",rverr:"Desculpe, não foi possível enviar. Tente de novo ou fale conosco no WhatsApp.",rvbad:"Escolha as estrelas e escreva algumas palavras.",
  rvg:"Avalie no Google",rvf:"Facebook",rvi:"Instagram",rvw:"Enviar pelo WhatsApp",rvmsg:"Nova avaliação para ACRS Premier Cleaning",rvstar:"estrelas"},
-es:{n6:"Consejos",n7:"Reseñas",tpt:"Consejos de limpieza de los profesionales",tps:"Trucos simples que usamos en cada trabajo. Toca un consejo para abrirlo.",tprot:"Consejo profesional",
+es:{n6:"Consejos",n7:"Reseñas",tpt:"Consejos de limpieza de los profesionales",tps:"Trucos simples que usamos en cada trabajo. Toca un consejo para abrirlo.",tprot:"Consejo profesional",tpph:"Productos que Adriana usa y en los que confía",prods:[["scrubbing-bubbles.jpg","Scrubbing Bubbles (baño)","Mi favorito para baños: ligero, eficiente y no daña las superficies."],["lysol-spray.jpg","Lysol spray desinfectante","Desodoriza, perfuma el ambiente y desinfecta al mismo tiempo."],["shout.jpg","Shout quitamanchas","Salva con las manchas difíciles de la ropa de cama."],["pink-stuff.jpg","The Pink Stuff","Maravillosa para estufas eléctricas y suciedad impregnada."],["espatula.jpg","Raspador","Excelente aliado para raspar costras."],["lysol-gel.jpg","Lysol gel para inodoro","Potente, pero es un ácido: ten cuidado. Nunca lo mezcles con cloro, el vapor intoxica."],["pledge.jpg","Pledge multisuperficies","Maravilloso para muebles y encimeras."],["sprayway.jpg","Sprayway limpiavidrios","Sin amoníaco, no daña la salud y el resultado es impecable, sin marcas."]],
  tips:[
  ["Rotación de Airbnb en 90 a 120 minutos","Prepara el alquiler entre huéspedes, según el tamaño",["Quita primero la ropa de cama y pon la lavadora, así la ropa blanca estará lista al terminar.","Limpia de arriba hacia abajo: superficies y polvo primero, luego baños, cocina y el piso al final.","Haz el recorrido con ojos de huésped: mira cada cuarto desde la puerta y busca objetos olvidados."],"Toma fotos de cada cuarto listo. Ayudan si un huésped reporta un problema."],
  ["Baño brillante y rápido","Menos fregado, mejores resultados",["Rocía ducha, bañera e inodoro con el limpiador y déjalo actuar de 5 a 10 minutos.","Mientras tanto limpia espejo y lavabo, y luego frota lo que dejaste en remojo.","Enjuaga bien y pasa el limpiavidrios para que no vuelvan las manchas de agua."],"Nunca mezcles cloro con amoníaco ni con otros productos. Produce gases tóxicos."],
@@ -1136,6 +1145,7 @@ function renderTR(){
  $("tipg").innerHTML=t.tips.map(function(x,i){
   return '<details class="tip"><summary><span class="ti">'+svg(TI[i])+'</span><span class="tt"><span>'+x[0]+'</span><small>'+x[1]+'</small></span></summary><div class="tb"><ol>'+x[2].map(function(a){return '<li><span>'+a+'</span></li>'}).join("")+'</ol><p class="pro"><b>'+t.tprot+':</b> '+x[3]+'</p></div></details>';
  }).join("");
+ var pg=$("prodg");if(pg)pg.innerHTML=(t.prods||[]).map(function(x){return '<article class="prodc"><img src="images/tips/'+x[0]+'" alt="'+esc(x[1])+'" loading="lazy"><div><b>'+esc(x[1])+'</b><p>'+esc(x[2])+'</p></div></article>'}).join("");
  $("rvl").innerHTML=REVIEWS.length?REVIEWS.map(function(r){return '<div class="rvc"><div class="st" aria-label="'+(+r.s)+' '+t.rvstar+'">'+stars(r.s)+'</div><p>'+esc(r.x)+'</p><b>'+esc(r.n)+'</b></div>'}).join(""):'<div class="rve"><div class="st" aria-hidden="true">★★★★★</div><h3>'+t.rve+'</h3><p>'+t.rvem+'</p></div>';
  var ch="";
  if(GOOGLE_URL)ch+='<a href="'+GOOGLE_URL+'" target="_blank" rel="noopener">'+t.rvg+'</a>';
